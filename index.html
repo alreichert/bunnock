@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="robots" content="noindex, nofollow" /><!-- unlisted: owner 2026-12-07 -->
+    <title>Bunnock</title>
+    <!-- Home-screen app: name, icon, full screen (owner, 2026-12-06) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#5c4e3e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Bunnock" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <script type="module" crossorigin src="./assets/main-DYTTlRuQ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/settings-pITUNLDn.js">
+    <link rel="modulepreload" crossorigin href="./assets/server-address-BFT6k2jt.js">
+    <link rel="modulepreload" crossorigin href="./assets/panel-CWlW-N4J.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-RN6aCIP8.css">
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <div id="hud">
+      <!-- practice: free throwing at one row -->
+      <div class="stat practice-only"><span class="label">Throws</span><span id="throws">0</span></div>
+      <div class="stat practice-only"><span class="label">Bones down</span><span id="down">0 / 22</span></div>
+      <!-- game vs the computer -->
+      <div class="stat match-only"><span class="label">End</span><span id="m-end">1</span></div>
+      <div class="stat match-only team-you"><span class="label">You</span><span id="m-you">0</span><span class="sub" id="m-you-left"></span></div>
+      <div class="stat match-only team-cpu"><span class="label">Computer</span><span id="m-cpu">0</span><span class="sub" id="m-cpu-left"></span></div>
+      <button id="style" title="Tap to switch throw style"><span class="label">Throw style</span><span id="style-name">Skid</span></button>
+      <button id="phone" title="Use your phone to throw"><span class="label">Phone</span><span id="phone-name">Link</span></button>
+      <button id="reset" class="practice-only">Reset</button>
+      <button id="menu-button" class="small-button" title="Back to the menu">Menu</button>
+    </div>
+
+    <div id="turn" hidden></div>
+    <!-- owner 2026-12-07: hold to speed up the computer's turn -->
+    <button id="ff" hidden>⏩ Hold to speed up</button>
+
+    <!-- Start menu -->
+    <div id="menu" class="overlay">
+      <div class="card">
+        <h1>Bunnock</h1>
+        <p class="tagline">The game of bones</p>
+        <h2>Play the computer</h2>
+        <div class="row-buttons">
+          <button data-level="easy">Easy</button>
+          <button data-level="medium">Medium</button>
+          <button data-level="hard">Hard</button>
+        </div>
+        <h2>16-team tournament</h2>
+        <div class="row-buttons">
+          <button id="tourney-continue" hidden>Continue tournament</button>
+          <button id="tourney-new">New tournament</button>
+        </div>
+        <h2>Play a friend online</h2>
+        <div class="row-buttons">
+          <button id="online-button">Play online</button>
+        </div>
+        <button id="practice-button" class="secondary">Practice throwing</button>
+        <button id="howto-button" class="link-button">How to play</button>
+      </div>
+    </div>
+
+    <!-- How to play (owner, 2026-12-09: instructions live here, not on the court) -->
+    <div id="howto" class="overlay" hidden>
+      <div class="card howto-card">
+        <h2>How to play</h2>
+        <h3>Throwing</h3>
+        <p>Swipe <b>up</b> on the court. Swipe faster for more power; angle your swipe to aim.
+          You need a good firm swipe to reach the row.</p>
+        <p><b>Skid</b> (the button at the top): the bone flies flat with a spin and skids into the row.
+          <b>Bowl</b>: rolled low along the ground. It bounces and can kick off any way.</p>
+        <h3>The game</h3>
+        <p>Each team has a row of 22 bones: 20 soldiers with a red guard at each end. Take turns throwing
+          8 bones at the other team's row. Clear their row in fewer throws than they need to clear yours.</p>
+        <p><b>Guards first.</b> Any soldier knocked down while a guard is still standing is stood back up beside a guard.
+          Once both guards are down, everything that falls stays down.</p>
+        <p>At the end of each end, fallen bones are cleared away. If the team that throws first clears the row,
+          the other team (with the <b>hammer</b>) gets the same number of throws to tie or beat it.</p>
+        <p><b>Ace!</b> Knock down both guards with your first two throws of the game.</p>
+        <p>During the computer's turn, hold <b>⏩</b> (or the space bar) to speed it up.</p>
+        <button id="howto-close">Got it</button>
+      </div>
+    </div>
+
+    <!-- Coin toss -->
+    <div id="toss" class="overlay" hidden>
+      <div class="card">
+        <h2>Coin toss</h2>
+        <p id="toss-text">Call it!</p>
+        <div class="row-buttons" id="toss-call">
+          <button data-call="heads">Heads</button>
+          <button data-call="tails">Tails</button>
+        </div>
+        <div class="row-buttons" id="toss-choose" hidden>
+          <button data-choose="first">Throw first</button>
+          <button data-choose="hammer">Take the hammer<br /><span class="small">(throw last)</span></button>
+        </div>
+        <div class="row-buttons" id="toss-go" hidden>
+          <button id="toss-ok">Let's play</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16-team tournament: tables and next game -->
+    <div id="tourney" class="overlay" hidden></div>
+
+    <!-- Online play (stage 4): make a game or join a friend's -->
+    <div id="online" class="overlay" hidden>
+      <div class="card">
+        <h2>Play a friend online</h2>
+        <div data-section="start">
+          <p><label>Your name<br /><input id="on-name" maxlength="16" placeholder="e.g. Al" autocomplete="nickname" /></label></p>
+          <button id="on-create">Make a game</button>
+          <p class="small">You get a code to send to your friend.</p>
+          <p><label>Got a code from a friend?<br /><input id="on-code" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" /></label></p>
+          <button id="on-join">Join</button>
+          <p><button class="secondary on-back">Back</button></p>
+        </div>
+        <div data-section="wait" hidden>
+          <p>Send your friend this code:</p>
+          <p class="big-code" id="on-wait-code"></p>
+          <p class="small">or this link: <span id="on-wait-link"></span></p>
+          <div class="row-buttons">
+            <button id="on-share">Share the link</button>
+            <button class="secondary on-back">Cancel</button>
+          </div>
+          <p class="small">Waiting for your friend to join…</p>
+        </div>
+        <div data-section="toss" hidden>
+          <p id="on-toss-text"></p>
+          <div class="row-buttons">
+            <button data-onchoose="first">Throw first</button>
+            <button data-onchoose="hammer">Take the hammer<br /><span class="small">(throw last)</span></button>
+          </div>
+        </div>
+        <div data-section="message" hidden>
+          <p id="on-text"></p>
+          <button class="secondary on-back">Back to the menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End of the game -->
+    <div id="gameover" class="overlay" hidden>
+      <div class="card">
+        <h1 id="go-title"></h1>
+        <p id="go-text"></p>
+        <div class="row-buttons">
+          <button id="go-again">Play again</button>
+          <button id="go-tourney" hidden>Back to the tournament</button>
+          <button id="go-menu" class="secondary">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="phone-box" hidden>
+      <button id="phone-close" title="Close">✕</button>
+      <h2>Throw with your phone</h2>
+      <canvas id="phone-qr"></canvas>
+      <p>Point your phone's camera at the code and tap the link.<br /><span id="phone-wifi">Your phone must be on the <b>same Wi-Fi</b> as this PC.</span></p>
+      <p class="small" id="phone-wait" hidden>Waking up the game server… the first time after a quiet spell this can take up to a minute.</p>
+      <p class="small">No camera? Type this into the phone's web browser:<br /><span id="phone-url"></span></p>
+      <p>Game code: <b id="phone-code"></b></p>
+    </div>
+
+    <div id="last"></div>
+    <div id="closeup-frame"><span>Close-up of the row</span></div>
+    <div id="hint"></div>
+
+  </body>
+</html>
