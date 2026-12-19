@@ -1,0 +1,16 @@
+{
+  "name": "Bunnock",
+  "short_name": "Bunnock",
+  "description": "The game of bones, from Macklin, Saskatchewan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#5c4e3e",
+  "theme_color": "#5c4e3e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
