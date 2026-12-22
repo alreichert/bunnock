@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bunnock//Nightly tournament//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nightly-tournament@bunnock-game
+DTSTAMP:20261222T000000Z
+DTSTART:20261223T020000Z
+DTEND:20261223T030000Z
+RRULE:FREQ=DAILY
+SUMMARY:Bunnock nightly tournament
+DESCRIPTION:The nightly bunnock tournament. Its lobby opens 10 minutes before the start. https://alreichert.github.io/bunnock/?night
+URL:https://alreichert.github.io/bunnock/?night
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The bunnock tournament starts in 10 minutes
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
